@@ -54,7 +54,7 @@ export default function FanPhotoCarousel({
         if (!e.currentTarget.contains(e.relatedTarget)) setIsInteracting(false)
       }}
     >
-      <div className="relative h-72 w-64 sm:h-80 sm:w-72 md:h-96 md:w-80">
+      <div className="relative h-60 w-52 min-[390px]:h-72 min-[390px]:w-64 sm:h-80 sm:w-72 md:h-96 md:w-80">
         {photos.map((photo, i) => {
           // How many steps behind the active card is this card?
           const position = (i - activeIndex + photos.length) % photos.length

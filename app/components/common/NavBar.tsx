@@ -88,7 +88,7 @@ export default function NavBar({ navLinks }: NavBarProps) {
     <header
       className={`sticky top-0 z-50 flex w-full flex-col items-center justify-center pt-[env(safe-area-inset-top)] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${isScrolled || mobileOpen ? 'border-b border-neutral-200/50 bg-white/95 shadow-sm backdrop-blur-md md:bg-white/70 dark:border-neutral-800 dark:bg-neutral-950/95 dark:shadow-neutral-950/50 md:dark:bg-neutral-950/70' : 'border-b border-transparent bg-transparent'}`}
     >
-      <div className="flex h-16 w-full max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
+      <div className="flex min-h-16 w-full max-w-6xl items-center justify-between gap-[8px] px-[16px] md:min-h-20 md:px-6">
         {/* Logo / Name */}
         <Link
           href="/"
@@ -134,14 +134,14 @@ export default function NavBar({ navLinks }: NavBarProps) {
         </div>
 
         {/* Mobile: ThemeToggle + Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-[8px] md:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(prev => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+            className="flex size-[44px] items-center justify-center rounded-lg text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
           >
             <span className="sr-only">{mobileOpen ? 'Close' : 'Menu'}</span>
             <svg
