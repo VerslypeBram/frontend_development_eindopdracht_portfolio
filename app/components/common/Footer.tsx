@@ -34,7 +34,7 @@ export default function Footer({
               </Link>
               <p className="max-w-xs text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                 {footerText ||
-                  'Design-minded developer focused on building beautiful, interactive digital experiences.'}
+                  'Web developer and MCT student at Howest, Kortrijk.'}
               </p>
             </div>
 
