@@ -13,9 +13,9 @@ export const DEFAULT_SEO_DESCRIPTION =
 export const DEFAULT_OG_TAGLINE = 'Projects in React, Next.js and IoT'
 
 export const DEFAULT_NAV_LINKS: NavLink[] = [
-  { href: '#about', label: 'About Me' },
-  { href: '#skills', label: 'Expertise' },
-  { href: '#projects', label: 'My Work' },
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ]
 
