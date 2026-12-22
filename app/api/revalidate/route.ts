@@ -49,7 +49,9 @@ export async function POST(req: NextRequest) {
     }
 
     const tagToRevalidate = TAG_MAPPING[documentType] || documentType
-    revalidateTag(tagToRevalidate, 'default')
+    // expire: 0 drops the cached data at once, so the first visitor after a
+    // publish gets fresh content instead of a stale page (stale-while-revalidate)
+    revalidateTag(tagToRevalidate, { expire: 0 })
 
     return NextResponse.json({
       revalidated: true,
