@@ -1,13 +1,12 @@
 import { sanityFetch } from '@/sanity/lib/live'
-import ProjectsScroller from './ProjectsScroller'
+import ProjectList from './ProjectList'
 import FadeIn from '@/app/components/common/FadeIn'
 import type { Project } from '@/app/types'
 import SectionHeading from '@/app/components/common/SectionHeading'
 
 async function getProjects(): Promise<Project[]> {
   const { data } = await sanityFetch({
-    // No longDescription here: it is only needed on the detail page and would
-    // otherwise be serialized into the client-side ProjectsScroller props.
+    // No longDescription here: it is only needed on the detail page.
     query: `*[_type == "project"] | order(coalesce(order, 999) asc, _createdAt desc){_id, "slug": slug.current, title, description, cloudinaryUrl, imageAlt, "tags": tags[]->name, githubUrl, liveUrl}`,
     tags: ['projects'],
   })
@@ -29,7 +28,7 @@ export default async function ProjectsSection() {
           <SectionHeading eyebrow="My Work" title="Projects" />
         </FadeIn>
 
-        <ProjectsScroller projects={projects} />
+        <ProjectList projects={projects} />
       </div>
     </section>
   )
