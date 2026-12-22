@@ -19,7 +19,7 @@ export default function ThemeToggle() {
     return (
       <button
         className="invisible rounded-full border border-neutral-200 p-2.5 dark:border-neutral-800"
-        aria-label="Theme Toggle loading"
+        aria-label="Loading theme switch"
         disabled
       >
         <Moon size={22} strokeWidth={1.5} />
